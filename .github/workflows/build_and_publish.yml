@@ -18,11 +18,8 @@ concurrency:
 
 jobs:
   build_web:
-    name: Build & Deploy Flutter Web
+    name: Build Flutter Web
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -57,9 +54,34 @@ jobs:
         with:
           path: mobile/build/web
 
+  deploy_web:
+    name: Deploy GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: build_web
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for the Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..10}; do
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.total_count')" = 1 ]; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "GitHub Pages artifact is unavailable"
+          exit 1
+
       - name: Deploy to GitHub Pages
         id: deployment
-        if: github.event_name != 'pull_request'
         uses: actions/deploy-pages@v4
 
   build:
