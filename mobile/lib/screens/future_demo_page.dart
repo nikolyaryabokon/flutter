@@ -41,7 +41,7 @@ class _FutureDemoPageState extends State<FutureDemoPage> {
       appBar: AppBar(
         title: const Text('FutureBuilder и pushNamed'),
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF17312A),
+        foregroundColor: const Color(0xFF142556),
         elevation: 0,
       ),
       body: SafeArea(
@@ -55,7 +55,7 @@ class _FutureDemoPageState extends State<FutureDemoPage> {
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
-                    side: const BorderSide(color: Color(0xFFC8D9D1)),
+                    side: const BorderSide(color: Color(0xFFDCE3F4)),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(20),
@@ -64,9 +64,7 @@ class _FutureDemoPageState extends State<FutureDemoPage> {
                       children: [
                         Text(
                           'Демонстрация FutureBuilder<String>',
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleLarge
+                          style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 12),
@@ -106,13 +104,13 @@ class _FutureDemoPageState extends State<FutureDemoPage> {
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFE7F2ED),
+                                  color: const Color(0xFFE6ECFF),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
                                   snapshot.data!,
                                   style: const TextStyle(
-                                    color: Color(0xFF154D3D),
+                                    color: Color(0xFF2841AF),
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
