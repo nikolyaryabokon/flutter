@@ -113,13 +113,22 @@ jobs:
           ANDROID_DEBUG_KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         if: env.ANDROID_DEBUG_KEYSTORE != ''
         run: |
-          mkdir -p "$HOME/.android"
-          printf '%s' "$ANDROID_DEBUG_KEYSTORE" | base64 --decode > "$HOME/.android/debug.keystore"
-          chmod 600 "$HOME/.android/debug.keystore"
+          signing_key="$RUNNER_TEMP/students-android-ci.jks"
+          printf '%s' "$ANDROID_DEBUG_KEYSTORE" | base64 --decode > "$signing_key"
+          chmod 600 "$signing_key"
+          echo "STUDENTS_ANDROID_KEYSTORE=$signing_key" >> "$GITHUB_ENV"
 
       - name: Build Android Release APK
         working-directory: mobile
         run: flutter build apk --release
+
+      - name: Verify Firebase Android signing certificate
+        if: env.STUDENTS_ANDROID_KEYSTORE != ''
+        working-directory: mobile
+        run: |
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          "$apksigner" verify --print-certs build/app/outputs/flutter-apk/app-release.apk |
+            grep -Fx 'Signer #1 certificate SHA-256 digest: 56acc926c018bf87da6ff73f415af5913f8885a08bb4e54c987d1e0d1456a06f'
 
       - name: Upload APK as GitHub Artifact
         uses: actions/upload-artifact@v4
