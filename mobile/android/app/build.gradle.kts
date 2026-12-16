@@ -35,12 +35,6 @@ android {
         versionName = flutter.versionName
     }
 
-    providers.environmentVariable("STUDENTS_ANDROID_KEYSTORE").orNull?.let { keyPath ->
-        signingConfigs.getByName("debug") {
-            storeFile = file(keyPath)
-        }
-    }
-
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
