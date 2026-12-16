@@ -110,16 +110,25 @@ class StudentsPage extends GetView<StudentsController> {
                           children: [
                             SizedBox(width: 290, child: sidebar),
                             const SizedBox(width: 22),
-                            Expanded(child: journal),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  journal,
+                                  const SizedBox(height: 16),
+                                  _tools(context),
+                                ],
+                              ),
+                            ),
                           ],
                         )
                       else ...[
                         sidebar,
                         const SizedBox(height: 16),
                         journal,
+                        const SizedBox(height: 20),
+                        _tools(context),
                       ],
-                      const SizedBox(height: 20),
-                      _tools(context),
                     ],
                   ),
                 ),
@@ -157,35 +166,31 @@ class StudentsPage extends GetView<StudentsController> {
             ),
           ),
         ),
-        Flexible(
-          child: Semantics(
-            label: controller.configured
-                ? 'Firebase подключён'
-                : 'Firebase недоступен',
-            excludeSemantics: true,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: _line),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    controller.configured
-                        ? Icons.cloud_done_outlined
-                        : Icons.cloud_off_outlined,
-                    color: _navy,
-                    size: 17,
-                  ),
-                  const SizedBox(width: 6),
-                  const Flexible(
-                    child: Text('Firebase', style: TextStyle(color: _navy)),
-                  ),
-                ],
-              ),
+        Semantics(
+          label: controller.configured
+              ? 'Firebase подключён'
+              : 'Firebase недоступен',
+          excludeSemantics: true,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: _line),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  controller.configured
+                      ? Icons.cloud_done_outlined
+                      : Icons.cloud_off_outlined,
+                  color: _navy,
+                  size: 17,
+                ),
+                const SizedBox(width: 6),
+                const Text('Firebase', style: TextStyle(color: _navy)),
+              ],
             ),
           ),
         ),
