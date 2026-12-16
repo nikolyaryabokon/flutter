@@ -33,13 +33,13 @@ flutter run
 ```
 
 ### Публикация на GitHub Pages (через GitHub Actions)
-Веб-версия собирается автоматически командой `flutter build web --release --base-href "/new-flutter-repo/"` при каждом push в ветку `main`.
+Веб-версия собирается автоматически командой `flutter build web --release --base-href "/flutter/"` при каждом push в ветку `main`.
 
 Чтобы GitHub Pages отображал сборку из Actions:
 1. Откройте репозиторий на GitHub: **Settings → Pages**.
 2. В разделе **Build and deployment → Source** выберите **GitHub Actions**.
 3. После завершения workflow `Flutter Web Deploy & Android Build` сайт откроется по адресу:
-   **[https://klixim.github.io/new-flutter-repo/](https://klixim.github.io/new-flutter-repo/)**
+   **[https://nikolyaryabokon.github.io/flutter/](https://nikolyaryabokon.github.io/flutter/)**
 
 ---
 
@@ -52,15 +52,15 @@ flutter run
 
 ---
 
-## 4. Настройка Firebase для проекта `students-reg-90638`
+## 4. Настройка Firebase для проекта `nikolyaryabokon-flutter`
 
 1. В [Firebase Console](https://console.firebase.google.com/) откройте **Build → Realtime Database → Rules**, вставьте содержимое `setup/database.rules.json` и нажмите **Publish**.
 2. В **Build → Authentication → Sign-in method** включите:
    - **Anonymous** (гостевой вход в один клик);
    - **Google**;
-   - **GitHub** (указав Client ID и Client Secret OAuth-приложения GitHub с callback `https://students-reg-90638.firebaseapp.com/__/auth/handler`).
+   - **GitHub** (указав Client ID и Client Secret OAuth-приложения GitHub с callback `https://nikolyaryabokon-flutter.firebaseapp.com/__/auth/handler`).
 3. В **Build → Authentication → Settings → Authorized domains** добавьте домен GitHub Pages:
    ```text
-   klixim.github.io
+   nikolyaryabokon.github.io
    ```
-4. Для сборки Android с Google Sign-In поместите `google-services.json` в `mobile/android/app/`.
+4. Для входа через Google в локальной Android-сборке зарегистрируйте SHA-1 и SHA-256 своего ключа в настройках Android-приложения в Firebase. GitHub Actions использует ключ из секрета `ANDROID_DEBUG_KEYSTORE`.

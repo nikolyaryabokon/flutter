@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "819401816033",
+    "firebase_url": "https://nikolyaryabokon-flutter-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "nikolyaryabokon-flutter",
+    "storage_bucket": "nikolyaryabokon-flutter.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:819401816033:android:64ab69f9b5000c50dcc4a0",
+        "android_client_info": {
+          "package_name": "org.studentlab.students_lab"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "819401816033-76kh11uhle9k3u6iimf77leosck29hkh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.studentlab.students_lab",
+            "certificate_hash": "8836a7c288e69a7e5fc5a3b4aa630283026a99f0"
+          }
+        },
+        {
+          "client_id": "819401816033-vpre2bf9jhtof8to3klqa3sah9jnas18.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCU9uiB-mnPWbTPn0HLsA5RNVFGGs2OrXo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "819401816033-vpre2bf9jhtof8to3klqa3sah9jnas18.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "819401816033-hlvu9111dg7mgtmuhvf9gm88a3j9g5mf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.studentlab.studentsLab"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

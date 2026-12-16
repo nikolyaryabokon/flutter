@@ -1,0 +1,5 @@
+{
+  "database": {
+    "rules": "setup/database.rules.json"
+  }
+}

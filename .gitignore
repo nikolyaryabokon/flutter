@@ -5,6 +5,8 @@ node_modules/
 build/
 google-services.json
 GoogleService-Info.plist
+!/mobile/android/app/google-services.json
+!/mobile/ios/Runner/GoogleService-Info.plist
 
 students_app_v2/
 students_app_v2.rar

@@ -15,17 +15,17 @@ import '../services/local_notification_service.dart';
 
 const databaseUrl = String.fromEnvironment(
   'FIREBASE_DATABASE_URL',
-  defaultValue: 'https://students-reg-90638-default-rtdb.europe-west1.firebasedatabase.app',
+  defaultValue: 'https://nikolyaryabokon-flutter-default-rtdb.europe-west1.firebasedatabase.app',
 );
 const googleClient = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
 
 const webFirebaseOptions = FirebaseOptions(
-  apiKey: 'AIzaSyB8RLls5USRKP4wvOuVI8NHUh-QbbNl97s',
-  appId: '1:1014384826693:web:8abb34d641d5347b32062c',
-  messagingSenderId: '1014384826693',
-  projectId: 'students-reg-90638',
-  authDomain: 'students-reg-90638.firebaseapp.com',
-  storageBucket: 'students-reg-90638.firebasestorage.app',
+  apiKey: 'AIzaSyDN1k6cOnLhtKszzfGe7EfCmOwwUQ_4Mgo',
+  appId: '1:819401816033:web:ed481bb4b8ae3996dcc4a0',
+  messagingSenderId: '819401816033',
+  projectId: 'nikolyaryabokon-flutter',
+  authDomain: 'nikolyaryabokon-flutter.firebaseapp.com',
+  storageBucket: 'nikolyaryabokon-flutter.firebasestorage.app',
   databaseURL: databaseUrl,
 );
 

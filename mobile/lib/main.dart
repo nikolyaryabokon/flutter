@@ -17,15 +17,7 @@ Future<void> main() async {
   String? initError;
   if (databaseUrl.isNotEmpty) {
     try {
-      if (kIsWeb) {
-        await Firebase.initializeApp(options: webFirebaseOptions);
-      } else {
-        try {
-          await Firebase.initializeApp();
-        } catch (_) {
-          await Firebase.initializeApp(options: webFirebaseOptions);
-        }
-      }
+      await Firebase.initializeApp(options: kIsWeb ? webFirebaseOptions : null);
     } catch (error) {
       initError = error.toString();
     }

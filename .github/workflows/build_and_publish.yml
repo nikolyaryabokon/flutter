@@ -45,7 +45,7 @@ jobs:
 
       - name: Build Flutter Web
         working-directory: mobile
-        run: flutter build web --release --base-href "/new-flutter-repo/"
+        run: flutter build web --release --base-href "/flutter/"
 
       - name: Setup Pages
         if: github.event_name != 'pull_request'
@@ -85,6 +85,15 @@ jobs:
       - name: Get Flutter dependencies
         working-directory: mobile
         run: flutter pub get
+
+      - name: Restore Android signing key
+        env:
+          ANDROID_DEBUG_KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        if: env.ANDROID_DEBUG_KEYSTORE != ''
+        run: |
+          mkdir -p "$HOME/.android"
+          printf '%s' "$ANDROID_DEBUG_KEYSTORE" | base64 --decode > "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
 
       - name: Build Android Release APK
         working-directory: mobile
